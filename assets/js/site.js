@@ -1,1 +1,2 @@
 
+const m=document.querySelector('.menu'),n=document.querySelector('#navlinks');if(m&&n){const close=()=>{n.classList.remove('open');m.setAttribute('aria-expanded','false')};m.addEventListener('click',()=>{const open=n.classList.toggle('open');m.setAttribute('aria-expanded',String(open))});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){close();m.focus()}});document.addEventListener('click',e=>{if(!n.contains(e.target)&&!m.contains(e.target))close()})}
